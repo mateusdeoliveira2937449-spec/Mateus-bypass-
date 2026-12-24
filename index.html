@@ -101,7 +101,16 @@ function analisar(){
   } catch(e) {
     status.textContent = "Digite um link válido.";
   }
-}
+}function abrirLink() {
+  const campo = document.getElementById("link");
+  try {
+    const url = new URL(campo.value.trim());
+    if (!["http:", "https:"].includes(url.protocol)) throw Error();
+    window.open(url.href, "_blank");
+  } catch (e) {
+    document.getElementById("status").textContent = "Digite um link válido.";
+  }
+  }
 </script>
 
 
