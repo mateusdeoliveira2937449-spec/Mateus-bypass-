@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mateus Bypass</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+background:#090909;
+color:white;
+font-family:Arial,sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px
+}
+main{
+width:100%;
+max-width:400px;
+background:#171717;
+padding:25px;
+border-radius:18px;
+border:1px solid #333
+}
+h1{color:#ed2525;text-align:center}
+p{color:#aaa;text-align:center}
+input{
+width:100%;
+padding:15px;
+border:1px solid #444;
+border-radius:10px;
+background:#090909;
+color:white;
+margin:15px 0
+}
+button{
+width:100%;
+padding:15px;
+border:0;
+border-radius:10px;
+background:#d71920;
+color:white;
+font-weight:bold
+}
+#status{font-size:13px;margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+<h1>MATEUS BYPASS</h1>
+<p>Analisador de links</p>
+<input id="link" type="url" placeholder="Cole seu link aqui">
+<button onclick="analisar()">ANALISAR LINK</button>
+<p id="status">Aguardando link...</p>
+</main>
+<script>
+function analisar(){
+const campo=document.getElementById("link");
+const status=document.getElementById("status");
+try{
+const url=new URL(campo.value.trim());
+if(!["http:","https:"].includes(url.protocol)) throw Error();
+status.textContent="Link válido. Domínio: "+url.hostname;
+}catch(e){
+status.textContent="Insira um link válido.";
+}
+}
+</script>
+</body>
+</html>
