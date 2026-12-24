@@ -67,7 +67,42 @@ status.textContent="Link válido. Domínio: "+url.hostname;
 }catch(e){
 status.textContent="Insira um link válido.";
 }
+}<script>
+function analisar(){
+  const campo = document.getElementById("link");
+  const status = document.getElementById("status");
+  const link = campo.value.trim();
+
+  try {
+    const url = new URL(link);
+
+    if (!["http:","https:"].includes(url.protocol))
+      throw Error();
+
+    const dominios = {
+      "linkvertise.com":"Linkvertise",
+      "lootlabs.gg":"LootLabs",
+      "rekonise.com":"Rekonise",
+      "platoboost.com":"Platoboost",
+      "auth.platorelay.com":"Platoboost / Platorelay"
+    };
+
+    const host = url.hostname.toLowerCase();
+
+    const provedor = Object.entries(dominios)
+      .find(([dominio]) =>
+        host === dominio || host.endsWith("." + dominio)
+      );
+
+    status.textContent = provedor
+      ? "Provedor identificado: " + provedor[1]
+      : "Link válido. Provedor não identificado.";
+
+  } catch(e) {
+    status.textContent = "Digite um link válido.";
+  }
 }
 </script>
-</body>
-</html>
+
+
+
