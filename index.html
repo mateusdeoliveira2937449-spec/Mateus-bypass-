@@ -110,7 +110,19 @@ function analisar(){
   } catch (e) {
     document.getElementById("status").textContent = "Digite um link válido.";
   }
+  }function abrirAutomaticamente() {
+  analisar();
+  const campo = document.getElementById("link");
+  const link = campo.value.trim();
+
+  try {
+    const url = new URL(link);
+    if (!["http:", "https:"].includes(url.protocol)) throw Error();
+    window.open(url.href, "_blank");
+  } catch (e) {
+    document.getElementById("status").textContent = "Digite um link válido.";
   }
+}
 </script>
 
 
